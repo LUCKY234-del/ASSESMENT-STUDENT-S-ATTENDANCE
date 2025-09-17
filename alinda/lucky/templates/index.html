@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Form</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-blue-50 min-h-screen flex items-center justify-center">
+
+  <div class="w-full max-w-2xl bg-white shadow-lg rounded-xl overflow-hidden">
+    <!-- Header -->
+    <div class="bg-blue-600 text-white text-center py-5 px-6">
+      <h1 class="text-2xl font-bold uppercase tracking-wide">Attendance Form</h1>
+    </div>
+
+    <!-- Form Body -->
+    <form action="" method="post" class="grid grid-cols-1 md:grid-cols-2 gap-6 p-8">
+      {% csrf_token %}
+
+      <!-- Name -->
+      <div>
+        <label class="block text-gray-700 font-bold mb-2" for="name">Name</label>
+        <input
+          class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          name="name"
+          type="text"
+          placeholder="Enter your name"
+        />
+      </div>
+
+      <!-- Student ID -->
+      <div>
+        <label class="block text-gray-700 font-bold mb-2" for="student_id">Student ID</label>
+        <input
+          class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          name="student_id"
+          type="text"
+          placeholder="Enter your student ID"
+        />
+      </div>
+
+      <!-- Presence -->
+      <div>
+        <label for="is_present" class="block text-gray-700 font-bold mb-2">Presence</label>
+        <select
+          id="is_present"
+          name="is_present"
+          class="border border-gray-300 rounded w-full py-2 px-3 text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          required
+        >
+          <option value="">Select</option>
+          <option value="True">Present</option>
+          <option value="False">Absent</option>
+        </select>
+      </div>
+
+      <!-- Date -->
+      <div>
+        <label class="block text-gray-700 font-bold mb-2" for="date">Date</label>
+        <input
+          class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          name="date"
+          type="date"
+        />
+      </div>
+
+      <!-- Submit Button (spans full width on bottom) -->
+      <div class="md:col-span-2 flex justify-center">
+        <button
+          class="w-full bg-blue-600 text-white py-2 px-4 rounded hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          type="submit"
+        >
+          Submit
+        </button>
+      </div>
+    </form>
+  </div>
+
+</body>
+</html>
